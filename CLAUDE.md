@@ -73,3 +73,13 @@ stars-data.js holds `STARS` and `VISITS`.
 - Keep the logo, the noodle-bowl SVG illustration and all 5 languages (PRODUCT.md).
 - Keep the exact brand red, orange and yellow. Use `--red` or brown for small text, because orange text on white fails contrast. Keep orange and yellow for fills.
 - Restaurants, menus, ratings and stars are fictional samples. Don't present them as real.
+
+## Releases
+
+Every new version gets its own GitHub Release, so progress can be tracked. After pushing a change to `main`:
+
+```
+gh release create vX.Y.Z --title "vX.Y.Z: short summary" --notes "what changed, in plain words"
+```
+
+Number from the latest release (`gh release list`): bump Y for a new feature, Z for a fix or small change, X for a redesign.
