@@ -1,6 +1,6 @@
 # Gustatio
 
-**Gustatio** recommends tourist-friendly restaurants, the places locals love that travelers can enjoy easily.
+**Gustatio** recommends tourist-friendly restaurants.
 
 **Live site:** https://pun-prim96.github.io/gustatio/
 
