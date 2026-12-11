@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gustatio — Restaurant Picks for Travelers</title>
+  <meta name="description" content="Gustatio recommends tourist-friendly restaurants loved by locals.">
+
+  <!-- FONTS: Playfair Display for headings, Poppins for body text (from Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= 1. HEADER + NAVIGATION MENU ================= -->
+  <header class="header">
+    <div class="container nav-bar">
+      <!-- LOGO: a fork and spoon inside a sun, drawn with SVG code -->
+      <a href="#home" class="logo" aria-label="Gustatio home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#FFC107"/>
+          <circle cx="24" cy="24" r="17" fill="#EF6C00"/>
+          <!-- fork -->
+          <g stroke="#FFF8EE" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M15 13 L31 35"/>
+            <path d="M12 15 L16 12 M14 17 L18 14"/>
+          </g>
+          <!-- spoon -->
+          <ellipse cx="31" cy="15.5" rx="3.6" ry="5" fill="#FFF8EE" transform="rotate(35 31 15.5)"/>
+          <path d="M29 19 L17 35" stroke="#FFF8EE" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Gustatio</span>
+      </a>
+
+      <!-- Hamburger button: only visible on phones -->
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#why">Why Gustatio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Your travel food guide</p>
+          <h1>Taste the city<br>like a local.</h1>
+          <p class="hero-sub">Gustatio hand-picks restaurants that welcome travelers, with English menus, fair prices and flavors you'll remember long after your trip.</p>
+          <a href="#restaurants" class="btn">Find a restaurant</a>
+        </div>
+
+        <!-- ILLUSTRATION: a steaming bowl, a sun and a map pin, drawn with SVG -->
+        <svg class="hero-illustration" viewBox="0 0 400 340" role="img" aria-label="Illustration of a steaming bowl of noodles under the sun with a map pin">
+          <!-- sun -->
+          <circle cx="310" cy="70" r="42" fill="#FFC107"/>
+          <g stroke="#FFC107" stroke-width="6" stroke-linecap="round">
+            <path d="M310 10 V-2"/><path d="M310 130 V142"/><path d="M250 70 H238"/><path d="M370 70 H382"/>
+            <path d="M268 28 L260 20"/><path d="M352 112 L360 120"/><path d="M352 28 L360 20"/><path d="M268 112 L260 120"/>
+          </g>
+          <!-- steam -->
+          <g fill="none" stroke="#FFF8EE" stroke-width="7" stroke-linecap="round" opacity=".9">
+            <path d="M150 150 C135 130 165 115 150 95"/>
+            <path d="M195 145 C180 120 210 105 195 80"/>
+            <path d="M240 150 C225 130 255 115 240 95"/>
+          </g>
+          <!-- table shadow -->
+          <ellipse cx="195" cy="318" rx="150" ry="14" fill="#3E2723" opacity=".18"/>
+          <!-- bowl -->
+          <path d="M70 185 H320 C320 260 265 305 195 305 C125 305 70 260 70 185 Z" fill="#C62828"/>
+          <path d="M95 225 H295" stroke="#FFC107" stroke-width="8" stroke-dasharray="18 12"/>
+          <rect x="155" y="300" width="80" height="14" rx="7" fill="#8E1B1B"/>
+          <!-- noodles + toppings -->
+          <ellipse cx="195" cy="185" rx="125" ry="22" fill="#FFE082"/>
+          <g fill="none" stroke="#F9A825" stroke-width="4" stroke-linecap="round">
+            <path d="M110 185 C140 170 160 200 190 182 C220 166 240 198 280 182"/>
+            <path d="M120 192 C150 180 175 204 205 190 C235 176 255 200 275 190"/>
+          </g>
+          <circle cx="150" cy="178" r="12" fill="#FFF8EE"/><circle cx="150" cy="178" r="6" fill="#FFC107"/>
+          <circle cx="240" cy="176" r="9" fill="#66BB6A"/><circle cx="222" cy="186" r="7" fill="#66BB6A"/>
+          <!-- chopsticks -->
+          <g stroke="#6D4C41" stroke-width="7" stroke-linecap="round">
+            <path d="M250 175 L345 110"/><path d="M262 180 L355 125"/>
+          </g>
+          <!-- map pin -->
+          <g transform="translate(40 60)">
+            <path d="M30 0 C13 0 0 13 0 30 C0 52 30 80 30 80 C30 80 60 52 60 30 C60 13 47 0 30 0 Z" fill="#3E2723"/>
+            <circle cx="30" cy="29" r="12" fill="#FFC107"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= 3. FEATURED RESTAURANTS (the "items") ================= -->
+    <section class="section" id="restaurants">
+      <div class="container">
+        <h2 class="section-title">Featured restaurants</h2>
+        <p class="section-sub">Six places travelers keep coming back to.</p>
+
+        <div class="cards">
+          <!-- Each <article> is one restaurant card. Copy one to add more! -->
+          <article class="card">
+            <div class="card-art art-red">🍜</div>
+            <div class="card-body">
+              <h3>Golden Lantern Noodle House</h3>
+              <p class="meta">Street food · Old Town</p>
+              <p>Hand-pulled noodles in a rich chili broth, steps from the night market.</p>
+              <div class="card-foot"><span class="price">$</span><span class="rating">★ 4.8</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-orange">🍤</div>
+            <div class="card-body">
+              <h3>Saffron Harbor</h3>
+              <p class="meta">Seafood · Riverside</p>
+              <p>Grilled prawns and catch of the day, served on a deck with sunset views.</p>
+              <div class="card-foot"><span class="price">$$$</span><span class="rating">★ 4.7</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-yellow">🥘</div>
+            <div class="card-body">
+              <h3>Ember &amp; Spice</h3>
+              <p class="meta">Curry house · Market District</p>
+              <p>Slow-cooked curries with a spice scale from 1 to 5, so first-timers can play safe.</p>
+              <div class="card-foot"><span class="price">$$</span><span class="rating">★ 4.6</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-orange">🥭</div>
+            <div class="card-body">
+              <h3>Sunrise Sweet Café</h3>
+              <p class="meta">Desserts · Temple Quarter</p>
+              <p>Mango sticky rice and iced tea, perfect after a morning of sightseeing.</p>
+              <div class="card-foot"><span class="price">$</span><span class="rating">★ 4.9</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-yellow">🍗</div>
+            <div class="card-body">
+              <h3>The Clay Oven</h3>
+              <p class="meta">Grill &amp; BBQ · Central Square</p>
+              <p>Charcoal-grilled chicken and sticky rice, great for sharing with a group.</p>
+              <div class="card-foot"><span class="price">$$</span><span class="rating">★ 4.5</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-art art-red">🥗</div>
+            <div class="card-body">
+              <h3>Garden Table</h3>
+              <p class="meta">Vegetarian · Arts Lane</p>
+              <p>Fresh, colorful plant-based dishes with clear allergy labels on every item.</p>
+              <div class="card-foot"><span class="price">$$</span><span class="rating">★ 4.7</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. WHY GUSTATIO ================= -->
+    <section class="section why" id="why">
+      <div class="container">
+        <h2 class="section-title">Why Gustatio?</h2>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">📍</div>
+            <h3>Local picks</h3>
+            <p>Every restaurant is recommended by people who live here, not by ads.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌏</div>
+            <h3>Tourist-friendly</h3>
+            <p>English menus, clear prices and staff who are happy to help.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🗺️</div>
+            <h3>Near attractions</h3>
+            <p>Each spot is close to a landmark, so good food fits into your plans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 5. FOOTER / CONTACT ================= -->
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo-text footer-logo">Gustatio</p>
+        <p>Eat well, travel better.</p>
+      </div>
+      <div>
+        <p><strong>Contact us</strong></p>
+        <p>hello@gustatio.example</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Gustatio. A student project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
