@@ -89,3 +89,89 @@ a { color: inherit; text-decoration: none; }
   .hero-text { text-align: center; }
   .hero-sub { margin-left: auto; margin-right: auto; }
 }
+
+/* ======================================================
+   NEW FEATURES: settings, filters, area search, star trail
+   ====================================================== */
+
+/* Thai, Chinese, Japanese and Korean text falls back to these fonts */
+body { font-family: var(--body-font), 'Noto Sans Thai', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', sans-serif; }
+
+.nav { gap: 22px; font-size: .95rem; }
+.nav-tools { display: flex; align-items: center; gap: 8px; }
+.settings-btn { background: none; border: none; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; transition: background .2s; }
+.settings-btn:hover { background: #FFE0B2; }
+.settings-btn svg { width: 24px; height: 24px; fill: var(--brown); }
+
+/* Settings pop-up */
+.settings { margin: auto; border: none; border-radius: 18px; padding: 28px; width: min(90%, 360px); color: var(--brown); background: var(--cream); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.settings::backdrop { background: rgba(62, 39, 35, .5); }
+.settings h2 { color: var(--red); margin-bottom: 14px; }
+.settings-label { font-weight: 600; margin-bottom: 8px; }
+.lang-list { display: grid; gap: 8px; margin-bottom: 20px; }
+.lang-list label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #fff; cursor: pointer; border: 2px solid transparent; }
+.lang-list label:has(input:checked) { border-color: var(--orange); }
+.lang-list input { accent-color: var(--orange); }
+.settings-close { width: 100%; border: none; cursor: pointer; font: inherit; font-weight: 600; }
+
+/* Filter buttons above the cards */
+.filters { display: flex; justify-content: center; gap: 10px; margin: -24px 0 32px; }
+.filter { font: inherit; font-weight: 500; padding: 8px 20px; border-radius: 50px; border: 2px solid var(--orange); background: transparent; color: var(--brown); cursor: pointer; }
+.filter.active { background: var(--orange); color: #fff; }
+.card { position: relative; }
+.card.hidden { display: none; }
+.star-badge { position: absolute; top: 12px; right: 12px; background: var(--brown); color: var(--yellow); font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 50px; }
+
+/* Area search */
+.search-section { background: #fff; }
+.search-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px; }
+.search-bar input { flex: 1 1 280px; max-width: 460px; font: inherit; padding: 12px 20px; border-radius: 50px; border: 2px solid #F0D9BF; outline: none; }
+.search-bar input:focus { border-color: var(--orange); }
+.search-bar .btn { border: none; cursor: pointer; font: inherit; font-weight: 600; }
+.btn-light { background: var(--yellow); color: var(--brown); }
+.search-status { text-align: center; min-height: 1.6em; margin-bottom: 14px; color: var(--orange); font-weight: 500; }
+.search-results { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.map { height: 420px; border-radius: 18px; z-index: 0; border: 3px solid #FFE0B2; }
+.result-list { list-style: none; max-height: 420px; overflow-y: auto; display: grid; gap: 10px; align-content: start; }
+.result-list li { background: var(--cream); border-radius: 12px; padding: 12px 16px; cursor: pointer; border-left: 5px solid var(--orange); }
+.result-list li:hover { background: #FFE0B2; }
+.result-list .r-name { font-weight: 600; }
+.result-list .r-meta { font-size: .85rem; color: #6D4C41; }
+.result-list a { color: var(--red); font-size: .85rem; font-weight: 600; }
+.map-credit { font-size: .8rem; text-align: center; margin-top: 12px; opacity: .7; }
+
+/* Star Trail: a vertical "trail" of visits */
+.star-section { background: linear-gradient(180deg, var(--cream), #FFE9C7); }
+.trail { position: relative; max-width: 760px; margin: 0 auto; display: grid; gap: 26px; }
+.trail::before { content: ""; position: absolute; left: 31px; top: 10px; bottom: 10px; border-left: 4px dotted var(--orange); }
+.trail-stop { position: relative; display: flex; gap: 20px; align-items: flex-start; }
+.avatar { flex: 0 0 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 1.2rem; border: 4px solid var(--yellow); }
+.avatar-red { background: var(--red); }
+.avatar-orange { background: var(--orange); }
+.avatar-yellow { background: #F9A825; }
+.trail-info { background: #fff; border-radius: 16px; padding: 18px 22px; flex: 1; box-shadow: 0 6px 18px rgba(62, 39, 35, .08); }
+.handle { font-family: var(--body-font); font-size: .85rem; font-weight: 400; color: var(--orange); }
+.role { font-size: .85rem; color: #6D4C41; }
+.visited { margin: 6px 0 10px; }
+blockquote { font-style: italic; border-left: 3px solid var(--yellow); padding-left: 12px; }
+.star-note { text-align: center; font-size: .8rem; margin-top: 28px; opacity: .7; }
+
+@media (max-width: 1000px) {
+  .nav { gap: 14px; font-size: .85rem; }
+}
+@media (max-width: 900px) {
+  /* With 6 links the menu gets crowded, so switch to the hamburger menu earlier */
+  .menu-toggle { display: block; }
+  .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--cream); box-shadow: 0 8px 12px rgba(62, 39, 35, .1); font-size: 1rem; }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 5%; }
+  .search-results { grid-template-columns: 1fr; }
+  .map { height: 320px; }
+}
+@media (max-width: 640px) {
+  .nav { font-size: 1rem; }
+  .avatar { flex-basis: 52px; height: 52px; font-size: 1rem; }
+  .trail::before { left: 24px; }
+}
+.map-dot { display: block; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.btn-light:hover { background: var(--orange); color: #fff; }
