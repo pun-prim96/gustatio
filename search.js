@@ -397,7 +397,7 @@ function renderDetails() {
     html += `<h2>${r.emoji} ${esc(r.name)}</h2>
       <span class="badge ${open ? 'open' : 'closed'}">${esc(t(open ? 'd.openNow' : 'd.closed'))}</span>
       <span class="badge sample">${esc(t('s.pick'))}</span>
-      <p>${esc(t(r.metaKey))} · ★ ${r.rating} · ${esc(r.price)}</p>
+      <p>${esc(t(r.metaKey))} · ★ ${r.rating} · ${esc(priceRange(r))}</p>
       <p>${esc(t(r.descKey))}</p>
       <p class="r-meta">${esc(r.area)}</p>
       <h3>${esc(t('d.menu'))}</h3>

@@ -61,10 +61,11 @@ function openDetail(id) {
   // Day names in the chosen language, e.g. "Monday" or "วันจันทร์"
   const dayName = d => new Intl.DateTimeFormat(currentLang, { weekday: 'long' }).format(new Date(2026, 1, 1 + d)); // 1 Feb 2026 is a Sunday
 
+  const hoursText = h => h ? `${h[0]} – ${h[1]}` : t('detail.closedDay');
   const hoursRows = r.hours.map((h, d) => `
     <tr class="${d === today ? 'today' : ''}">
       <td>${dayName(d)}</td>
-      <td>${h ? `${h[0]} – ${h[1]}` : t('detail.closedDay')}</td>
+      <td>${hoursText(h)}</td>
     </tr>`).join('');
 
   const menuRows = r.menu.map(([item, price]) => `
@@ -77,7 +78,7 @@ function openDetail(id) {
     <div class="detail-body">
       <span class="open-badge ${open ? 'is-open' : 'is-closed'}">${open ? t('detail.open') : t('detail.closed')}</span>
       <h2 id="detail-name">${escapeText(r.name)}</h2>
-      <p class="meta">${t(r.metaKey)} · ${r.price} · ★ ${r.rating}</p>
+      <p class="meta">${t(r.metaKey)} · ${priceRange(r)} · ★ ${r.rating}</p>
       <p>${t(r.descKey)}</p>
       <p class="detail-area">📍 ${escapeText(r.area)}</p>
 
@@ -85,13 +86,16 @@ function openDetail(id) {
       <ul class="menu-list">${menuRows}</ul>
 
       <h3>${t('detail.hours')}</h3>
-      <table class="hours">${hoursRows}</table>
-
-      <div class="detail-actions">
-        <a class="btn" href="search.html?gustatio=${r.id}">${t('detail.route')}</a>
-        <a class="btn btn-light" href="stars.html?restaurant=${encodeURIComponent(r.name)}">${t('detail.stars')}</a>
-      </div>
+      <p class="hours-today"><strong>${t('detail.today')}</strong> · ${dayName(today)} · ${hoursText(r.hours[today])}</p>
+      <details class="hours-week">
+        <summary>${t('detail.allHours')}</summary>
+        <table class="hours">${hoursRows}</table>
+      </details>
       <p class="detail-note">${t('detail.sample')}</p>
+    </div>
+    <div class="detail-actions">
+      <a class="btn" href="search.html?gustatio=${r.id}">${t('detail.route')}</a>
+      <a class="btn btn-light" href="stars.html?restaurant=${encodeURIComponent(r.name)}">${t('detail.stars')}</a>
     </div>`;
 
   detail.querySelector('.detail-close').addEventListener('click', () => detail.close());
@@ -113,3 +117,43 @@ if (detail) {
   const openId = new URLSearchParams(location.search).get('open');
   if (openId) document.addEventListener('DOMContentLoaded', () => setTimeout(() => openDetail(openId), 50));
 }
+
+// ===== RESTAURANT CARDS: baht prices, open status and tourist facts from restaurants-data.js =====
+function renderCards() {
+  document.querySelectorAll('.card[data-id]').forEach(card => {
+    const r = GUSTATIO_RESTAURANTS.find(item => item.id === card.dataset.id);
+    if (!r) return;
+    const body = card.querySelector('.card-body');
+
+    // Price: "฿40–100 per dish" instead of "$"
+    card.querySelector('.price').textContent = t('card.perDish', { range: priceRange(r) });
+
+    // Tourist facts as small chips under the area line
+    let facts = body.querySelector('.card-facts');
+    if (!facts) {
+      facts = document.createElement('ul');
+      facts.className = 'card-facts';
+      body.querySelector('.meta').after(facts);
+    }
+    facts.innerHTML = r.facts.map(key => `<li>${t('fact.' + key)}</li>`).join('');
+
+    // Open now / closed, in Bangkok time
+    let status = body.querySelector('.card-open');
+    if (!status) {
+      status = document.createElement('p');
+      body.querySelector('.card-foot').before(status);
+    }
+    const s = openStatus(r);
+    let text;
+    if (s.open) text = t('card.openUntil', { time: s.time });
+    else if (s.daysAhead === 0) text = t('card.opensAt', { time: s.time });
+    else if (s.daysAhead === 1) text = t('card.opensTomorrow', { time: s.time });
+    else {
+      const day = new Intl.DateTimeFormat(currentLang, { weekday: 'long' }).format(new Date(2026, 1, 1 + (bangkokNow().getDay() + s.daysAhead) % 7));
+      text = t('card.opensDay', { day, time: s.time });
+    }
+    status.className = 'card-open ' + (s.open ? 'is-open' : 'is-closed');
+    status.textContent = '● ' + text;
+  });
+}
+if (document.querySelector('.card[data-id]')) document.addEventListener('languagechange', renderCards);
