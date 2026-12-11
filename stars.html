@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Trail — Gustatio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>">
+  <meta name="description" content="Search where food stars ate and follow their trail.">
+
+  <!-- FONTS: Playfair Display for headings, Poppins for body text (from Google Fonts).
+       Noto Sans covers Thai, Chinese, Japanese and Korean when the language changes. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stars.css">
+</head>
+<body>
+
+  <!-- ================= 1. HEADER + NAVIGATION MENU ================= -->
+  <header class="header">
+    <div class="container nav-bar">
+      <!-- LOGO: a fork and spoon inside a sun, drawn with SVG code -->
+      <a href="index.html" class="logo" aria-label="Gustatio home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#FFC107"/>
+          <circle cx="24" cy="24" r="17" fill="#EF6C00"/>
+          <g stroke="#FFF8EE" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M15 13 L31 35"/>
+            <path d="M12 15 L16 12 M14 17 L18 14"/>
+          </g>
+          <ellipse cx="31" cy="15.5" rx="3.6" ry="5" fill="#FFF8EE" transform="rotate(35 31 15.5)"/>
+          <path d="M29 19 L17 35" stroke="#FFF8EE" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Gustatio</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#restaurants" data-i18n="nav.restaurants">Restaurants</a>
+        <a href="search.html" data-i18n="nav.search">Area search</a>
+        <a href="stars.html" data-i18n="nav.star">Star Trail</a>
+        <a href="index.html#why" data-i18n="nav.why">Why Gustatio</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-tools">
+        <!-- SETTINGS button (gear icon): opens the language menu -->
+        <button class="settings-btn" aria-label="Settings" data-i18n-aria="settings.title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+        </button>
+        <!-- Hamburger button: only visible on phones -->
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SETTINGS MENU (a pop-up window) ================= -->
+  <dialog class="settings" id="settings">
+    <h2 data-i18n="settings.title">Settings</h2>
+    <p class="settings-label" data-i18n="settings.lang">Language</p>
+    <div class="lang-list">
+      <label><input type="radio" name="lang" value="en"> English</label>
+      <label><input type="radio" name="lang" value="th"> ภาษาไทย</label>
+      <label><input type="radio" name="lang" value="zh"> 简体中文</label>
+      <label><input type="radio" name="lang" value="ja"> 日本語</label>
+      <label><input type="radio" name="lang" value="ko"> 한국어</label>
+    </div>
+    <button class="btn settings-close" data-i18n="settings.close">Done</button>
+  </dialog>
+
+  <!-- ================= RESTAURANT DETAILS POP-UP (filled in by script.js) ================= -->
+  <dialog class="detail" id="detail" aria-labelledby="detail-name"></dialog>
+
+  <main>
+    <!-- Search area -->
+    <section class="st-hero">
+      <div class="container">
+        <h1 data-i18n="st.title">⭐ Star Trail</h1>
+        <p data-i18n="st.sub">Search where food stars ate, then follow their trail on the map.</p>
+        <div class="st-tabs" role="tablist">
+          <button class="st-tab active" data-tab="stars" role="tab" data-i18n="st.tabStars">Stars</button>
+          <button class="st-tab" data-tab="restaurants" role="tab" data-i18n="st.tabRest">Restaurants</button>
+        </div>
+        <div class="st-searchbox">
+          <input type="search" id="stSearch" autocomplete="off" data-i18n-placeholder="st.placeholder" placeholder="Search a star or a restaurant..." role="combobox" aria-expanded="false" aria-controls="stSuggest">
+          <ul id="stSuggest" class="st-suggest" role="listbox" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Everything below is filled in by stars.js -->
+    <section class="section">
+      <div class="container" id="stView"></div>
+      <p class="star-note container" data-i18n="st.note"></p>
+    </section>
+  </main>
+
+  <!-- ================= 7. FOOTER / CONTACT ================= -->
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo-text footer-logo">Gustatio</p>
+        <p data-i18n="footer.tagline">Eat well, travel better.</p>
+      </div>
+      <div>
+        <p><strong data-i18n="footer.contact">Contact us</strong></p>
+        <p>hello@gustatio.example</p>
+      </div>
+    </div>
+    <p class="copyright" data-i18n="footer.copy">© 2026 Gustatio. A student project.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="i18n.js"></script>
+  <script src="restaurants-data.js"></script>
+  <script src="stars-data.js"></script>
+  <script src="i18n-stars.js"></script>
+  <script src="stars.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

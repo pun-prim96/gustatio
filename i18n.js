@@ -209,4 +209,29 @@ function setLanguage(lang) {
   document.dispatchEvent(new Event('languagechange'));
 }
 
-setLanguage(currentLang);
+// Other files (one per page) can add their own text with addTranslations({ en: {...}, th: {...} }).
+function addTranslations(extra) {
+  for (const lang in extra) translations[lang] = Object.assign(translations[lang] || {}, extra[lang]);
+}
+
+// Translate the page once every script file has loaded.
+document.addEventListener('DOMContentLoaded', () => setLanguage(currentLang));
+
+// Text for the restaurant pop-up on the home page
+addTranslations({
+  en: { 'detail.view': 'Menu, hours & map', 'detail.menu': 'Menu', 'detail.hours': 'Opening hours', 'detail.open': '● Open now', 'detail.closed': '● Closed now',
+        'detail.closedDay': 'Closed', 'detail.route': '🧭 Route & directions', 'detail.stars': '⭐ Star visits', 'detail.close': 'Close',
+        'detail.sample': 'Sample restaurant (fictional), made for this student project.', 'star.cta': 'Search the Star Trail →' },
+  th: { 'detail.view': 'เมนู เวลาเปิด และแผนที่', 'detail.menu': 'เมนู', 'detail.hours': 'เวลาเปิด-ปิด', 'detail.open': '● เปิดอยู่', 'detail.closed': '● ปิดอยู่',
+        'detail.closedDay': 'ปิด', 'detail.route': '🧭 เส้นทางและการนำทาง', 'detail.stars': '⭐ คนดังที่มาเยือน', 'detail.close': 'ปิด',
+        'detail.sample': 'ร้านตัวอย่าง (สมมติ) สร้างขึ้นสำหรับโปรเจกต์นักเรียนนี้', 'star.cta': 'ค้นหาเส้นทางคนดัง →' },
+  zh: { 'detail.view': '菜单、营业时间和地图', 'detail.menu': '菜单', 'detail.hours': '营业时间', 'detail.open': '● 营业中', 'detail.closed': '● 已打烊',
+        'detail.closedDay': '休息', 'detail.route': '🧭 路线与导航', 'detail.stars': '⭐ 明星到访', 'detail.close': '关闭',
+        'detail.sample': '示例餐厅（虚构），为本学生项目而设。', 'star.cta': '搜索明星足迹 →' },
+  ja: { 'detail.view': 'メニュー・営業時間・地図', 'detail.menu': 'メニュー', 'detail.hours': '営業時間', 'detail.open': '● 営業中', 'detail.closed': '● 営業時間外',
+        'detail.closedDay': '定休日', 'detail.route': '🧭 ルート案内', 'detail.stars': '⭐ スターの訪問', 'detail.close': '閉じる',
+        'detail.sample': 'サンプルのレストラン（架空）。この学生プロジェクト用です。', 'star.cta': 'スタートレイルを検索 →' },
+  ko: { 'detail.view': '메뉴, 영업시간, 지도', 'detail.menu': '메뉴', 'detail.hours': '영업시간', 'detail.open': '● 영업 중', 'detail.closed': '● 영업 종료',
+        'detail.closedDay': '휴무', 'detail.route': '🧭 경로 및 길찾기', 'detail.stars': '⭐ 스타 방문', 'detail.close': '닫기',
+        'detail.sample': '샘플 레스토랑(가상)으로, 이 학생 프로젝트를 위해 만들었습니다.', 'star.cta': '스타 트레일 검색 →' }
+});
